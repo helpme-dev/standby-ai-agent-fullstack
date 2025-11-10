@@ -19,6 +19,8 @@ class OverallState(TypedDict):
     max_research_loops: int
     research_loop_count: int
     reasoning_model: str
+    needs_search_now: bool  # Current execution flag: whether search is needed NOW
+    current_queries: list  # Queries generated in THIS execution (not accumulated)
 
 
 class ReflectionState(TypedDict):

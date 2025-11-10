@@ -21,3 +21,25 @@ class Reflection(BaseModel):
     follow_up_queries: List[str] = Field(
         description="A list of follow-up queries to address the knowledge gap."
     )
+
+
+class Query(BaseModel):
+    query: str = Field(
+        description="A search query to be used for web research."
+    )
+    rationale: str = Field(
+        description="Brief explanation of why this query is relevant."
+    )
+
+
+class QueryOrResponse(BaseModel):
+    needs_search: bool = Field(
+        description="Whether new search is needed or existing messages provide sufficient context."
+    )
+    search_queries: List[Query] = Field(
+        default=[],
+        description="List of search queries to generate if needs_search is True."
+    )
+    reasoning: str = Field(
+        description="Brief explanation of the decision to search or use existing context."
+    )
